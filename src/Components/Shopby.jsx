@@ -1,0 +1,77 @@
+import React, { useState } from 'react'
+import { FaBars } from "react-icons/fa";
+import { FaSearch } from "react-icons/fa";
+import { FaUser } from "react-icons/fa";
+import { FaCaretDown } from "react-icons/fa";
+import { FaCartArrowDown } from "react-icons/fa";
+
+export const Shopby = () => {
+    let [show, setShow] = useState(false);
+  let [seen, setSeen] = useState(false);
+  return (
+    <div className='mb-20 bg-gray-200 py-[50px] w-full flex justify-between relative'>
+        <div className='flex items-center gap-x-3' onClick={() => setShow(!show)} >
+            <FaBars />
+            <h4>Shop by Category</h4>
+             {show && (
+               
+                  <ul className="bg-white p-5 rounded-3xl absolute left-[200px] font-medium">
+                  <li>
+                    <a className="hover:font-bold" href="">
+                      Beauty
+                    </a>
+                  </li>
+                  <li>
+                    <a className="hover:font-bold" href="">
+                      Fragnece
+                    </a>
+                  </li>
+                  <li>
+                    <a className="hover:font-bold" href="">
+                      Grocerice
+                    </a>
+                  </li>
+                  <li>
+                    <a className="hover:font-bold" href="">
+                      Fourniture
+                    </a>
+                  </li>
+                </ul>
+               
+                
+              )}
+        </div>
+        <div className='flex relative'>
+            <input type="text" placeholder='Search Products' className='bg-white
+            w-[500px] p-[10px]'/>
+            <FaSearch  className='absolute right-[5%] top-[15px]'/>
+        </div>
+        <div className='flex gap-x-5 items-center'>
+           <div className='flex items-center relative'onClick={() => setSeen(!seen)} >
+             <FaUser />
+            <FaCaretDown />
+            {seen && (
+                  
+                    <ul className="bg-black text-white absolute top-10 right-0 z-10 h-[100px] w-[100px]
+                     underline text-[15px] font-semibold text-center">
+                    <li>
+                      <a href="http://">Sign up</a>
+                    </li>
+                    <li>
+                      <a href="http://">Log in</a>
+                    </li>
+                    <li>
+                      <a href="http://">Profile</a>
+                    </li>
+                    <li>
+                      <a href="http://">Other</a>
+                    </li>
+                  </ul>
+                )}
+           </div>
+            <div className='text-2xl'><FaCartArrowDown /></div>
+        </div>
+    </div>
+  )
+}
+
