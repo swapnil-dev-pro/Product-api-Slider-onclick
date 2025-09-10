@@ -34,7 +34,7 @@ function App() {
   let [alldata, setAlldata] = useState([]);
   useEffect(() => {
     async function pdata() {
-      let data = await axios.get("https://dummyjson.com/products");
+      let data = await axios.get('https://dummyjson.com/products');
       setAlldata(data.data.products);
     }
     pdata();
