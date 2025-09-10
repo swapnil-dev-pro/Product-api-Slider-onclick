@@ -52,7 +52,7 @@ function App() {
               <Product
                 oneImg={item.thumbnail}
                 pBadge={item.category}
-                price={`$ ${item.price}`}
+                price={`${item.price}`}
                 title={item.title}
               />
             </div>

@@ -82,18 +82,42 @@ export const Shopby = () => {
           <FaCartArrowDown onClick={() => setShowCart(!showCart)} />
         </div>
         {showCart && (
-          <div className="w-[600px] bg-teal-300 px-5 py-10 absolute top-25 right-0 ">
+          <div className="w-[1000px] bg-teal-300 px-5 py-10 absolute top-25 right-0 z-10">
             <ImCross className="mb-2" onClick={() => setShowCart(!showCart)} />
             <ul className="flex justify-between border-2 p-3">
-              {data.map((item) => (
+              <li className="w-[200px]">Title</li>
+              <li>price</li>
+              <li>quantity</li>
+              <li>Image</li>
+              <li>Total</li>
+            </ul>
+            {data.map((item) => (
+              <ul className="flex justify-between border-2 p-3">
                 <>
                   <li>{item.title}</li>
                   <li>{item.price}</li>
                   <li>{item.quantity}</li>
+                  <li>
+                    <img src={item.img} className="w-[40px]" />
+                  </li>
+                  <li>{parseFloat(item.price) * parseFloat(item.quantity)}</li>
+                
                 </>
-              ))}
-              ,
-            </ul>
+              </ul>
+            ))}
+            <div className="mt-5 p-3 border-t-2 font-bold">
+              Total:{" "}
+              {new Intl.NumberFormat("en-US", {
+                style: "currency",
+                currency: "USD",
+              }).format(
+                data.reduce(
+                  (total, item) =>
+                    total + parseFloat(item.price) * parseFloat(item.quantity),
+                  0
+                )
+              )}
+            </div>
           </div>
         )}
       </div>

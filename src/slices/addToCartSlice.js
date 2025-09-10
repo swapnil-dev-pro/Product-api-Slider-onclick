@@ -7,12 +7,13 @@ export const addToCartSlice = createSlice({
   },
   reducers: {
     addtocart: (state,action) => {
-           state.value.push(action.payload);
-        console.log(action.payload);
+          //  state.value.push(action.payload);
         
     let alldata =state.value.find(item=>item.title===action.payload.title)
         if(alldata){
           alldata.quantity+=1;
+          console.log(action);
+          
         }else{
             state.value.push({...action.payload,quantity:1})
         }

@@ -12,8 +12,6 @@ import { useDispatch } from "react-redux";
 export const Product = ({ oneImg, pBadge, title, price }) => {
   let dispatch=useDispatch();
 
-
-
   let handelclick=()=>{
    dispatch(addtocart({
     title:title,
@@ -21,11 +19,6 @@ export const Product = ({ oneImg, pBadge, title, price }) => {
     price:price,
     quantity:1,
    }));
-    console.log({
-    title:title,
-    img:oneImg,
-    price:price,
-    quantity:1});
     
   }
 
@@ -55,6 +48,6 @@ export const Product = ({ oneImg, pBadge, title, price }) => {
          </div>
       </div>
     </div>
-    // </div>
+  
   );
 };
